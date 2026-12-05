@@ -79,3 +79,11 @@ if(grid){var fb=[].slice.call(document.querySelectorAll('.chain button'));
  [].forEach.call(document.querySelectorAll('.more-btn'),function(b){var col=b.closest('.wcol'),n=col.querySelectorAll('li').length;b.addEventListener('click',function(){var on=col.classList.toggle('all');b.setAttribute('aria-expanded',on?'true':'false');b.textContent=on?cfg.t_collapse:cfg.t_show_all.replace('{n}',n)})});
 }
 })();
+/* visit counter: one shared count for zh + en, counted once per browser session; hidden if the service is unreachable */
+(function(){var box=document.getElementById('visits'),out=document.getElementById('visits-n');if(!box||!out||!window.fetch)return;
+var base='https://abacus.jasoncameron.dev/',key='revive-creative-site/visits',seen=false;
+try{seen=sessionStorage.getItem('rc-visit')==='1'}catch(e){}
+fetch(base+(seen?'get/':'hit/')+key,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+ if(typeof d.value!=='number')return;try{sessionStorage.setItem('rc-visit','1')}catch(e){}
+ out.textContent=d.value.toLocaleString(document.documentElement.lang==='en'?'en-US':'zh-TW');box.hidden=false}).catch(function(){});
+})();
