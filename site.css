@@ -274,6 +274,10 @@ footer{padding-block:48px 36px;border-top:1px solid var(--line)}
 .foot{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px}
 .foot .logo-lockup{width:170px}
 .legal{font-size:13.5px;color:var(--faint)}
+.foot-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
+.visits{margin:0;font-size:12.5px;letter-spacing:.04em;color:var(--faint)}
+.visits b{font-weight:600;color:var(--ink,inherit);margin:0 2px}
+@media (max-width:640px){.foot-meta{align-items:flex-start;text-align:left}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 /* nav language switch */
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-shrink:0}
